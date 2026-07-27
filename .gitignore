@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+
+# Dataset
+data/raw/
+data/processed/
+
+# Trained model
+models/*.pkl
+
+# VS Code
+.vscode/

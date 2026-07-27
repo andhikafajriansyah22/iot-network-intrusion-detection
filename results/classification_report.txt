@@ -1,0 +1,42 @@
+Accuracy : 0.7683
+
+                         precision    recall  f1-score   support
+
+       BACKDOOR_MALWARE       1.00      0.15      0.26        27
+                 BENIGN       0.78      0.91      0.84     10124
+       BROWSERHIJACKING       0.90      0.17      0.29        53
+       COMMANDINJECTION       0.92      0.26      0.40        47
+ DDOS-ACK_FRAGMENTATION       0.99      0.99      0.99      2645
+        DDOS-HTTP_FLOOD       0.86      0.74      0.79       269
+        DDOS-ICMP_FLOOD       1.00      1.00      1.00     32091
+DDOS-ICMP_FRAGMENTATION       0.98      0.99      0.99      4145
+      DDOS-PSHACK_FLOOD       1.00      1.00      1.00     24364
+       DDOS-RSTFINFLOOD       1.00      1.00      1.00     21238
+         DDOS-SLOWLORIS       0.65      0.85      0.74       210
+DDOS-SYNONYMOUSIP_FLOOD       0.44      0.66      0.53     19768
+         DDOS-SYN_FLOOD       0.52      0.43      0.47     24720
+         DDOS-TCP_FLOOD       0.65      0.79      0.71     23475
+         DDOS-UDP_FLOOD       0.71      0.84      0.77     28816
+ DDOS-UDP_FRAGMENTATION       0.99      0.98      0.99      2611
+   DICTIONARYBRUTEFORCE       0.77      0.17      0.27       121
+           DNS_SPOOFING       0.75      0.61      0.67      1644
+         DOS-HTTP_FLOOD       0.89      0.93      0.91       676
+          DOS-SYN_FLOOD       0.54      0.33      0.41     14568
+          DOS-TCP_FLOOD       0.57      0.40      0.47     16395
+          DOS-UDP_FLOOD       0.75      0.58      0.65     23353
+     MIRAI-GREETH_FLOOD       0.99      0.99      0.99      9091
+      MIRAI-GREIP_FLOOD       1.00      1.00      1.00      6820
+         MIRAI-UDPPLAIN       1.00      1.00      1.00      8086
+       MITM-ARPSPOOFING       0.78      0.72      0.75      2660
+    RECON-HOSTDISCOVERY       0.69      0.61      0.65      1256
+           RECON-OSSCAN       0.36      0.11      0.17       873
+        RECON-PINGSWEEP       0.00      0.00      0.00        19
+         RECON-PORTSCAN       0.47      0.18      0.26       752
+           SQLINJECTION       0.67      0.04      0.08        47
+       UPLOADING_ATTACK       0.00      0.00      0.00        12
+      VULNERABILITYSCAN       0.59      0.63      0.61      3449
+                    XSS       0.00      0.00      0.00        41
+
+               accuracy                           0.77    284466
+              macro avg       0.71      0.59      0.61    284466
+           weighted avg       0.77      0.77      0.76    284466
