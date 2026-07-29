@@ -1,6 +1,7 @@
 import os
 import joblib
 import pandas as pd
+import matplotlib.pyplot as plt
 
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import (
@@ -10,7 +11,7 @@ from sklearn.metrics import (
 )
 
 # ==========================================
-# Lokasi file
+# Lokasi File
 # ==========================================
 
 DATA_PATH = "data/processed/processed_dataset.csv"
@@ -20,7 +21,7 @@ RESULT_PATH = "results"
 os.makedirs(RESULT_PATH, exist_ok=True)
 
 # ==========================================
-# Membaca dataset
+# Membaca Dataset
 # ==========================================
 
 print("Membaca dataset...")
@@ -31,7 +32,7 @@ X = df.drop("Label", axis=1)
 y = df["Label"]
 
 # ==========================================
-# Split dataset
+# Split Dataset
 # ==========================================
 
 X_train, X_test, y_train, y_test = train_test_split(
@@ -43,7 +44,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 
 # ==========================================
-# Load model
+# Load Model
 # ==========================================
 
 print("Memuat model...")
@@ -64,9 +65,9 @@ y_pred = model.predict(X_test)
 
 accuracy = accuracy_score(y_test, y_pred)
 
-print("=" * 40)
+print("=" * 50)
 print(f"Akurasi : {accuracy:.4f}")
-print("=" * 40)
+print("=" * 50)
 
 report = classification_report(y_test, y_pred)
 
@@ -82,7 +83,7 @@ print("Confusion Matrix :")
 print(cm)
 
 # ==========================================
-# Simpan hasil evaluasi
+# Simpan Classification Report
 # ==========================================
 
 with open(
@@ -90,8 +91,12 @@ with open(
     "w"
 ) as f:
 
-    f.write("Accuracy : {:.4f}\n\n".format(accuracy))
+    f.write(f"Accuracy : {accuracy:.4f}\n\n")
     f.write(report)
+
+# ==========================================
+# Simpan Confusion Matrix CSV
+# ==========================================
 
 pd.DataFrame(cm).to_csv(
     os.path.join(
@@ -101,7 +106,38 @@ pd.DataFrame(cm).to_csv(
     index=False
 )
 
-print("=" * 40)
+# ==========================================
+# Simpan Confusion Matrix PNG
+# ==========================================
+
+plt.figure(figsize=(14, 12))
+
+plt.imshow(cm, interpolation="nearest")
+
+plt.title("Confusion Matrix")
+
+plt.colorbar()
+
+plt.xlabel("Predicted Label")
+plt.ylabel("True Label")
+
+plt.tight_layout()
+
+plt.savefig(
+    os.path.join(
+        RESULT_PATH,
+        "confusion_matrix.png"
+    ),
+    dpi=300
+)
+
+plt.close()
+
+# ==========================================
+# Selesai
+# ==========================================
+
+print("=" * 50)
 print("Hasil evaluasi berhasil disimpan")
-print("Folder : results/")
-print("=" * 40)
+print(f"Folder : {RESULT_PATH}/")
+print("=" * 50)
