@@ -1,194 +1,342 @@
-# IoT Network Intrusion Detection using Random Forest
+# IoT Intrusion Detection using Machine Learning
 
-## Overview
-
-This project implements a Machine Learning-based Intrusion Detection System (IDS) for Internet of Things (IoT) networks using the Random Forest algorithm.
-
-The system classifies network traffic into multiple attack categories and benign traffic using network flow features extracted from the CICIoT2023 dataset.
-
-The project demonstrates a complete machine learning workflow, including data preprocessing, model training, evaluation, visualization, and prediction.
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-Latest-orange)
+![Machine Learning](https://img.shields.io/badge/Machine-Learning-green)
+![Random Forest](https://img.shields.io/badge/Model-Random%20Forest-success)
+![IoT Security](https://img.shields.io/badge/Domain-IoT%20Security-red)
 
 ---
 
-## Research Question
+# Overview
 
-**How effective is a Random Forest classifier in detecting multi-class IoT cyber attacks on the CICIoT2023 dataset, and which attack categories remain challenging for a traditional machine learning model?**
+This project presents a comprehensive Machine Learning-based Intrusion Detection System (IDS) for Internet of Things (IoT) networks using the **CICIoT2023** dataset.
+
+Unlike a basic machine learning implementation, this repository demonstrates an end-to-end machine learning workflow including data preprocessing, model training, hyperparameter optimization, feature engineering, explainable AI, and extensive experimental analysis.
+
+The project aims not only to achieve high classification accuracy but also to investigate how different machine learning techniques contribute to building an effective and interpretable IoT intrusion detection system.
 
 ---
 
-## Features
+# Research Question
+
+> **How effective is a Random Forest classifier in detecting multi-class IoT cyber attacks on the CICIoT2023 dataset, and which network traffic features contribute the most to the classification process?**
+
+---
+
+# Project Features
 
 - Data preprocessing
-- Feature preparation
-- Random Forest model training
-- Multi-class network attack classification
-- Model evaluation
-- Confusion matrix visualization
+- Feature engineering
+- Random Forest training
+- Multi-class intrusion detection
+- Model comparison
+- Hyperparameter tuning using GridSearchCV
+- Cross-validation
+- Feature importance analysis
+- Feature selection experiments
+- SHAP Explainability (Explainable AI)
+- Confusion Matrix visualization
+- Classification Report
 - Prediction generation
-- Save evaluation and prediction results
+- Automatic result visualization
+- Complete experiment documentation
 
 ---
 
-## Dataset
+# Dataset
 
-**Dataset Used**
+**Dataset**
 
-- CICIoT2023 Dataset
+CICIoT2023
 
-The original dataset is not included in this repository because of its large file size.
+The dataset contains network traffic collected from IoT environments consisting of both benign and malicious traffic.
+
+The original dataset is not included in this repository because of its large size.
 
 ---
 
-## Technologies
+# Technologies
 
 - Python
 - Pandas
 - NumPy
 - Scikit-learn
 - Matplotlib
+- SHAP
 - Joblib
 
 ---
 
-## Project Structure
+# Project Structure
 
 ```text
-iot-network-intrusion-detection/
+IoT-Intrusion-Detection-ML/
 │
 ├── data/
+│   ├── raw/
 │   └── processed/
+│
+├── docs/
+│   ├── Methodology.md
+│   ├── Experiment.md
+│   ├── Results.md
+│   ├── Discussion.md
+│   ├── paper.md
+│   └── report.md
+│
+├── experiments/
+│   ├── feature_selection_experiment.py
+│   ├── hyperparameter_tuning.py
+│   ├── model_comparison.py
+│   └── cross_validation.py
 │
 ├── models/
 │   └── random_forest_model.pkl
 │
+├── notebooks/
+│
 ├── results/
-│   ├── classification_report.txt
-│   ├── confusion_matrix.csv
 │   ├── confusion_matrix.png
+│   ├── feature_importance.csv
+│   ├── feature_selection_accuracy.png
+│   ├── feature_selection_results.csv
+│   ├── model_comparison.png
+│   ├── shap_summary.png
+│   ├── shap_bar.png
 │   └── prediction_result.csv
 │
 ├── src/
-│   ├── data_preprocessing.py
 │   ├── train_model.py
 │   ├── evaluate.py
-│   └── predict.py
+│   ├── predict.py
+│   ├── shap_explainability.py
+│   └── compare_models.py
 │
 ├── README.md
 ├── requirements.txt
-├── main.py
-└── .gitignore
+└── main.py
 ```
 
 ---
 
-## Workflow
+# Machine Learning Workflow
 
 ```text
-Raw Dataset
-      │
-      ▼
+CICIoT2023 Dataset
+        │
+        ▼
 Data Preprocessing
-      │
-      ▼
-Feature Preparation
-      │
-      ▼
-Train Random Forest Model
-      │
-      ▼
+        │
+        ▼
+Train / Test Split
+        │
+        ▼
+Random Forest Training
+        │
+        ▼
+Model Comparison
+        │
+        ▼
+Cross Validation
+        │
+        ▼
+Hyperparameter Tuning
+        │
+        ▼
+Feature Importance
+        │
+        ▼
+Feature Selection
+        │
+        ▼
+SHAP Explainability
+        │
+        ▼
 Model Evaluation
-      │
-      ▼
-Confusion Matrix Visualization
-      │
-      ▼
+        │
+        ▼
 Prediction
 ```
 
 ---
 
-## Evaluation Metrics
+# Evaluation Metrics
 
-The model is evaluated using:
+The model is evaluated using multiple performance metrics.
 
 - Accuracy
 - Precision
 - Recall
 - F1-score
-- Classification Report
 - Confusion Matrix
+- Classification Report
+- Cross Validation
+- Feature Importance
+- SHAP Explainability
 
 ---
 
-## Experimental Results
+# Experiments
 
-The trained Random Forest model was evaluated on the CICIoT2023 dataset.
+The following experiments have been completed.
+
+| Experiment | Status |
+|------------|--------|
+| Random Forest Training | ✅ |
+| Model Comparison | ✅ |
+| Cross Validation | ✅ |
+| Hyperparameter Tuning | ✅ |
+| Feature Importance | ✅ |
+| Feature Selection | ✅ |
+| SHAP Explainability | ✅ |
+| Final Evaluation | ✅ |
+
+---
+
+# Experimental Results
+
+## Overall Performance
 
 | Metric | Value |
-|---------|-------|
+|---------|--------|
 | Accuracy | **76.83%** |
-| Weighted Precision | **0.77** |
-| Weighted Recall | **0.77** |
-| Weighted F1-score | **0.76** |
-
-The complete evaluation report is available in the `results` directory.
+| Precision | **0.77** |
+| Recall | **0.77** |
+| F1-score | **0.76** |
 
 ---
 
-## Confusion Matrix
+## Feature Selection
 
-The following figure shows the confusion matrix generated during model evaluation.
+The feature selection experiment evaluates different feature subsets.
+
+| Selected Features | Accuracy |
+|------------------|---------:|
+|10|0.593|
+|15|0.673|
+|20|0.745|
+|25|0.752|
+|30|0.756|
+|35|0.755|
+|39|0.756|
+
+Best Result:
+
+**39 Features**
+
+Accuracy:
+
+**75.66%**
+
+---
+
+# Visual Results
+
+## Confusion Matrix
 
 ![Confusion Matrix](results/confusion_matrix.png)
 
 ---
 
-## Discussion
+## Feature Selection
 
-The Random Forest model achieved an overall accuracy of **76.83%** on the CICIoT2023 dataset.
-
-Several attack categories, particularly high-volume DDoS and Mirai traffic, were classified with high precision and recall.
-
-However, some minority attack classes, including **XSS**, **SQL Injection**, and **Uploading Attack**, achieved relatively low performance. This is likely influenced by class imbalance and the limited number of training samples for those attack categories.
-
-These results indicate that Random Forest provides a strong baseline for IoT intrusion detection while highlighting opportunities for future improvement.
+![Feature Selection](results/feature_selection_accuracy.png)
 
 ---
 
-## How to Run
+## SHAP Summary
 
-### Clone the repository
+![SHAP Summary](results/shap_summary.png)
+
+---
+
+# Discussion
+
+The experimental results demonstrate that Random Forest provides a strong baseline model for IoT intrusion detection.
+
+Feature selection experiments indicate that classification accuracy improves significantly as additional informative features are included. After approximately 30 selected features, the performance begins to converge, suggesting that most predictive information has already been captured.
+
+SHAP Explainability further confirms that several network traffic attributes contribute substantially to the model's prediction process, improving model transparency and interpretability.
+
+---
+
+# Documentation
+
+Additional project documentation is available inside the **docs** directory.
+
+- Methodology
+- Experiments
+- Results
+- Discussion
+- Paper Draft
+- Technical Report
+
+---
+
+# Installation
+
+Clone repository
 
 ```bash
-git clone https://github.com/andhikafajriansyah22/iot-network-intrusion-detection.git
-cd iot-network-intrusion-detection
+git clone https://github.com/andhikafajriansyah22/IoT-Intrusion-Detection-ML.git
+
+cd IoT-Intrusion-Detection-ML
 ```
 
-### Install dependencies
+Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Run data preprocessing
+---
+
+# Run Project
+
+Preprocessing
 
 ```bash
 python src/data_preprocessing.py
 ```
 
-### Train the model
+Train model
 
 ```bash
 python src/train_model.py
 ```
 
-### Evaluate the model
+Evaluate
 
 ```bash
 python src/evaluate.py
 ```
 
-### Generate predictions
+Model comparison
+
+```bash
+python src/compare_models.py
+```
+
+Hyperparameter tuning
+
+```bash
+python experiments/hyperparameter_tuning.py
+```
+
+Feature selection
+
+```bash
+python experiments/feature_selection_experiment.py
+```
+
+SHAP Explainability
+
+```bash
+python src/shap_explainability.py
+```
+
+Prediction
 
 ```bash
 python src/predict.py
@@ -196,30 +344,39 @@ python src/predict.py
 
 ---
 
-## Future Work
+# Future Work
 
-Possible future improvements include:
+Potential future improvements include:
 
-- Hyperparameter optimization
-- Feature selection
-- Cross-validation
-- Comparison with other machine learning algorithms (e.g., XGBoost, LightGBM)
-- Explainable AI (SHAP)
-- Real-time IoT intrusion detection
-- Deep learning-based intrusion detection models
+- XGBoost
+- LightGBM
+- CatBoost
+- Deep Learning
+- Federated Learning
+- Graph Neural Networks
+- Transformer-based Intrusion Detection
+- Online Learning
+- Real-Time Intrusion Detection System
+- Cloud-based IDS
 
 ---
 
-## References
+# References
 
 - CICIoT2023 Dataset
 - Scikit-learn Documentation
-- Matplotlib Documentation
+- SHAP Documentation
+- Pandas Documentation
+- NumPy Documentation
 
 ---
 
-## Author
+# Author
 
 **Andhika Fajriansyah**
 
 Machine Learning • Artificial Intelligence • IoT Security
+
+---
+
+If you find this repository useful, consider giving it a ⭐ on GitHub.

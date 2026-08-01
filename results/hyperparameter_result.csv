@@ -1,0 +1,2 @@
+Best Accuracy,Best CV Score,Best Parameters
+0.7792460258871008,0.778662966246276,"{'n_estimators': 100, 'min_samples_split': 10, 'min_samples_leaf': 4, 'max_features': 'log2', 'max_depth': None}"
